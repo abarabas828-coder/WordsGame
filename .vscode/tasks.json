@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "📦 1. Установить зависимости",
+      "type": "shell",
+      "command": "npm run install:all",
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "🔨 2. Собрать клиент",
+      "type": "shell",
+      "command": "npm run build:client",
+      "problemMatcher": [],
+      "group": "build",
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "🚀 3. Запустить сервер (продакшн)",
+      "type": "shell",
+      "command": "npm start",
+      "options": { "cwd": "${workspaceFolder}/server" },
+      "problemMatcher": [],
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "new" }
+    },
+    {
+      "label": "🎮 Полный запуск (установка + сборка + запуск)",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "📦 1. Установить зависимости",
+        "🔨 2. Собрать клиент",
+        "🚀 3. Запустить сервер (продакшн)"
+      ],
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "⚡ Dev: клиент (Vite)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/client" },
+      "problemMatcher": [],
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "new" }
+    }
+  ]
+}
